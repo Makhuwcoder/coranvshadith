@@ -196,6 +196,11 @@ body h1,body h1 *,body h2,body h2 *,body h3,body h3 *,body h4,body h4 *,body .hd
 body .hd nav{gap:11px;padding:0}body .hd nav a{font-size:12px;letter-spacing:.02em}body .hd nav a.on{padding:3px 7px!important}
 html body .ar,html body .ar *,html body [lang=ar],html body [lang=ar] *,html body [dir=rtl],html body [dir=rtl] *{font-family:'Amiri',serif!important}
 
+/* translit */
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:400;src:url('fonts/cinzel-translit-400.woff2') format('woff2');unicode-range:U+1E25,U+1E24,U+1E6D,U+1E6C,U+1E63,U+1E62,U+1E0D,U+1E0C,U+1E93,U+1E92}
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:600;src:url('fonts/cinzel-translit-600.woff2') format('woff2');unicode-range:U+1E25,U+1E24,U+1E6D,U+1E6C,U+1E63,U+1E62,U+1E0D,U+1E0C,U+1E93,U+1E92}
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:700;src:url('fonts/cinzel-translit-700.woff2') format('woff2');unicode-range:U+1E25,U+1E24,U+1E6D,U+1E6C,U+1E63,U+1E62,U+1E0D,U+1E0C,U+1E93,U+1E92}
+
 body,body *{font-family:'Cormorant Garamond','Amiri',Georgia,serif!important}
 body{font-size:17px;font-size-adjust:.45}
 body h1,body h1 *,body h2,body h2 *,body h3,body h3 *,body h4,body h4 *,body .hd nav a{font-family:'Cinzel','Cormorant Garamond','Amiri',Georgia,serif!important;font-size-adjust:none}
