@@ -1,0 +1,203 @@
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/cinzel-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/cinzel-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('fonts/cinzel-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('fonts/cinzel-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('fonts/cinzel-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('fonts/cinzel-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/cormorant-garamond-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CA-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/cormorant-garamond-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7, U+2CA-2CB, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0, U+D, U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('fonts/cormorant-garamond-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CA-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('fonts/cormorant-garamond-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CA-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 600;
+  src: url('fonts/cormorant-garamond-latin-ext-600-italic.woff2') format('woff2');
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7, U+2CA-2CB, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 600;
+  src: url('fonts/cormorant-garamond-latin-600-italic.woff2') format('woff2');
+  unicode-range: U+0, U+D, U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('fonts/cormorant-garamond-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CA-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/amiri-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+600-604, U+606-6FF, U+750-77F, U+890-891, U+8A0, U+8AC, U+8B6-8BD, U+8D1, U+8E4-8FE, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FBC1, U+FBD3-FD3F, U+FD50-FD8F, U+FD92-FDC7, U+FDF0-FDFD, U+FE70-FE72, U+FE74, U+FE76-FEFC, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/amiri-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+1E6-1E7, U+237, U+2BC, U+2BE-2BF, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E02-1E03, U+1E0A-1E11, U+1E1E-1E1F, U+1E24-1E25, U+1E28-1E2B, U+1E40-1E41, U+1E56-1E57, U+1E60-1E63, U+1E6A-1E6F, U+1E80-1E85, U+1E92-1E93, U+1E96-1E97, U+1EF2-1EF3, U+2020;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/amiri-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('fonts/amiri-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+600-604, U+606-6FF, U+750-77F, U+890-891, U+8A0, U+8AC, U+8B6-8BD, U+8D1, U+8E4-8FE, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FBC1, U+FBD3-FD3F, U+FD50-FD8F, U+FD92-FDC7, U+FDF0-FDFD, U+FE70-FE72, U+FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('fonts/amiri-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+1E6-1E7, U+237, U+2BC, U+2BE-2BF, U+2C7, U+300-301, U+303-304, U+308, U+323, U+1E02-1E03, U+1E0A-1E11, U+1E1E-1E1F, U+1E24-1E25, U+1E28-1E2B, U+1E40-1E41, U+1E56-1E57, U+1E60-1E63, U+1E6A-1E6F, U+1E80-1E85, U+1E92-1E93, U+1E96-1E97, U+1EF2-1EF3, U+2020;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('fonts/amiri-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2212, U+2215, U+FEFF;
+}
+body,body *{font-family:'Cormorant Garamond','Amiri',Georgia,serif!important}
+body{font-size:18.5px;line-height:1.7}
+body h1,body h1 *,body h2,body h2 *,body h3,body h3 *,body h4,body h4 *,body .hd nav a,body .wm,body .wm *{font-family:'Cinzel','Cormorant Garamond','Amiri',Georgia,serif!important}
+body .hd nav{gap:11px;padding:0}body .hd nav a{font-size:12px;letter-spacing:.02em}body .hd nav a.on{padding:3px 7px!important}
+html body .ar,html body .ar *,html body [lang=ar],html body [lang=ar] *,html body [dir=rtl],html body [dir=rtl] *{font-family:'Amiri',serif!important}
+
+body,body *{font-family:'Cormorant Garamond','Amiri',Georgia,serif!important}
+body{font-size:17px;font-size-adjust:.45}
+body h1,body h1 *,body h2,body h2 *,body h3,body h3 *,body h4,body h4 *,body .hd nav a{font-family:'Cinzel','Cormorant Garamond','Amiri',Georgia,serif!important;font-size-adjust:none}
+body .hd nav{gap:10px}body .hd nav a{font-size:12px;letter-spacing:.02em}
+html body .ar,html body .ar *,html body [lang=ar],html body [lang=ar] *,html body [dir=rtl],html body [dir=rtl] *{font-family:'Amiri',serif!important;font-size-adjust:none}
