@@ -129,4 +129,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (!cur || e.target !== cur.audio) return;
     if (cur.liste.indexOf(cur.audio) >= cur.liste.length - 1) { effacer(cur.sm); cur = null; }
   }, true);
+
+  /* ── RÉPÉTITION : option « répéter 2 à 10 fois / en boucle » sur chaque lecteur ── */
+  var REP = '1,2,3,4,5,6,7,8,9,10,0'.split(',');
+  function poserRep(a) {
+    if (a._rep || a.closest('.ec-dock')) return;
+    var host = a.closest('.verset__audio-inner, .defil__audio'); if (!host) return;
+    a._rep = { n: 1, fait: 0 };
+    var s = document.createElement('select'); s.className = 'sm-rep'; s.title = 'Répéter ce verset'; s.setAttribute('aria-label', 'Répétition de la récitation');
+    REP.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v === '1' ? '↻ 1×' : v === '0' ? '↻ ∞ boucle' : '↻ ' + v + '×'; s.appendChild(o); });
+    s.addEventListener('change', function () { a._rep.n = +s.value; a._rep.fait = 0; a.loop = (a._rep.n === 0); });
+    a.insertAdjacentElement('afterend', s);
+  }
+  function scanRep(racine) { (racine.querySelectorAll ? racine.querySelectorAll('audio') : []).forEach(poserRep); if (racine.tagName === 'AUDIO') poserRep(racine); }
+  function initRep() {
+    scanRep(document);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) scanRep(n); }); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRep); else initRep();
+
+  document.addEventListener('play', function (e) { var a = e.target; if (a && a._rep) { if (a._rejoue) a._rejoue = false; else a._rep.fait = 0; } }, true);
+  document.addEventListener('ended', function (e) {
+    var a = e.target; if (!a || !a._rep || a.loop) return;
+    if (a._rep.fait < a._rep.n - 1) { a._rep.fait++; a._rejoue = true; a.currentTime = 0; a.play().catch(function () {}); }
+  }, true);
 })();

@@ -14,3 +14,6 @@ html body .verset__audio-label{font-family:'Cinzel',serif!important;font-size-ad
 .sm-w { border-radius: 3px; transition: background-color .18s, box-shadow .18s; }
 .sm-w.sm-on { background: rgba(192, 144, 48, .34); box-shadow: 0 0 0 2px rgba(192, 144, 48, .34); }
 @media (prefers-reduced-motion: reduce) { .sm-w { transition: none; } }
+/* Répétition des lecteurs */
+.sm-rep { flex-shrink: 0; font: inherit; font-size: .72rem; color: #6e4c04; background: #f0e8d8; border: 1px solid #c09030; border-radius: 3px; padding: .15rem .25rem; cursor: pointer; }
+.defil__audio .sm-rep { display: block; margin: .4rem auto 0; }
