@@ -9,3 +9,8 @@ html body .verset__audio-label{font-family:'Cinzel',serif!important;font-size-ad
 @media(max-width:600px){.verset__audio-inner{flex-wrap:wrap;gap:.3rem;padding:.3rem .5rem}.verset__audio-player{height:28px;min-width:120px}}
 @media(max-width:480px){.verset__audio-label{display:none}.verset__audio-inner{padding:.2rem .4rem}}
 @media print{.verset__audio,.defil__audio,.defil__note{display:none!important}}
+
+/* Surveillance mot à mot (récitation) */
+.sm-w { border-radius: 3px; transition: background-color .18s, box-shadow .18s; }
+.sm-w.sm-on { background: rgba(192, 144, 48, .34); box-shadow: 0 0 0 2px rgba(192, 144, 48, .34); }
+@media (prefers-reduced-motion: reduce) { .sm-w { transition: none; } }
