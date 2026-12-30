@@ -132,13 +132,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   /* ── RÉPÉTITION : option « répéter 2 à 10 fois / en boucle » sur chaque lecteur ── */
   var REP = '1,2,3,4,5,6,7,8,9,10,0'.split(',');
+  function repSauvee() { try { var v = localStorage.getItem('sm.rep'); return REP.indexOf(v) >= 0 ? +v : 1; } catch (e) { return 1; } }
+  function repAppliquer(n, source) {            /* le choix vaut pour tous les lecteurs de la page, et pour les pages suivantes */
+    try { localStorage.setItem('sm.rep', String(n)); } catch (e) {}
+    document.querySelectorAll('audio').forEach(function (a) { if (a._rep) { a._rep.n = n; a._rep.fait = 0; a.loop = (n === 0); } });
+    document.querySelectorAll('.sm-rep').forEach(function (s) { if (s !== source) s.value = String(n); });
+  }
   function poserRep(a) {
     if (a._rep || a.closest('.ec-dock')) return;
     var host = a.closest('.verset__audio-inner, .defil__audio'); if (!host) return;
-    a._rep = { n: 1, fait: 0 };
+    var n0 = repSauvee(); a._rep = { n: n0, fait: 0 }; a.loop = (n0 === 0);
     var s = document.createElement('select'); s.className = 'sm-rep'; s.title = 'Répéter ce verset'; s.setAttribute('aria-label', 'Répétition de la récitation');
     REP.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v === '1' ? '↻ 1×' : v === '0' ? '↻ ∞ boucle' : '↻ ' + v + '×'; s.appendChild(o); });
-    s.addEventListener('change', function () { a._rep.n = +s.value; a._rep.fait = 0; a.loop = (a._rep.n === 0); });
+    s.value = String(n0);
+    s.addEventListener('change', function () { repAppliquer(+s.value, s); a._rep.n = +s.value; a.loop = (a._rep.n === 0); });
     a.insertAdjacentElement('afterend', s);
   }
   function scanRep(racine) { (racine.querySelectorAll ? racine.querySelectorAll('audio') : []).forEach(poserRep); if (racine.tagName === 'AUDIO') poserRep(racine); }
