@@ -79,7 +79,7 @@ footer{border-top:1px solid #ddd4c2;margin-top:36px;padding-top:14px;font-size:1
       var r=d.lectures?Math.round(d.telechargements/d.lectures*100)+' %':'—';
       return '<tr><td>'+esc(d.nom)+'</td><td>'+n(d.lectures)+'</td><td><b>'+n(d.telechargements)+'</b></td><td>'+r+'</td></tr>';}).join('');
     document.getElementById('freq-panneaux').innerHTML=
-      panel('Pages les plus lues',P.pages)+panel('Sources de trafic',P.sources,function(x){return x?x.replace(/^https?:\/\//,''):'Accès direct';})+
+      panel('Pages les plus lues',P.pages,function(x){x=String(x||'').replace(/^\/+|\/+$/g,'');if(!x)return 'Accueil';x=x.replace(/\//g,' › ');return x.charAt(0).toUpperCase()+x.slice(1);})+panel('Sources de trafic',P.sources,function(x){return x?x.replace(/^https?:\/\//,''):'Accès direct';})+
       panel('Appareils',P.appareils)+panel('Pays',P.pays,function(x){try{return new Intl.DisplayNames(['fr'],{type:'region'}).of(x);}catch(e){return x;}})+panel('Navigateurs',P.navigateurs);
     document.querySelectorAll('#freq-periodes button').forEach(function(b){b.classList.toggle('is-on',b.dataset.p===k);});
   }
