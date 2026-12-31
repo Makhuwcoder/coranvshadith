@@ -27,8 +27,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    Dès qu'un lecteur .verset__audio-player démarre, le mot arabe récité,
    le mot de la translittération et le mot de la traduction du verset
    sont surlignés ensemble, au rythme de l'audio (vitesse et pause suivies).
-   Estimation : pas d'horodatage mot à mot disponible, chaque langue avance
-   en proportion de la durée de l'audio selon la longueur des mots.
+   Horodatage exact (/assets/lab/t/sN.json, calculé par alignement forcé sur les fichiers audio) quand il existe
+   et concorde avec le fichier joué ; sinon estimation : chaque langue avance en proportion de la durée de
+   l'audio selon la longueur des mots.
    Fonctionne sur islamducoran.fr et sur les sous-domaines (balisages variés).
 ════════════════════════════════════════════════ */
 (function () {
@@ -92,20 +93,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function preparer(bloc) {
     if (bloc._sm) return bloc._sm;
-    var groupes = cibles(bloc).map(envelopper).filter(function (g) { return g.length; });
-    return (bloc._sm = { groupes: groupes, actifs: [] });
+    var gs = cibles(bloc).map(function (e) { return { ar: e.matches(AR), g: envelopper(e) }; }).filter(function (x) { return x.g.length; });
+    return (bloc._sm = { groupes: gs.map(function (x) { return x.g; }), ar: !!(gs.length && gs[0].ar), actifs: [] });
   }
   function effacer(sm) { if (!sm) return; sm.groupes.forEach(function (g) { g.forEach(function (m) { m.el.classList.remove('sm-on'); }); }); sm.actifs = []; }
 
   function lecteurs(bloc) { return [].slice.call(bloc.querySelectorAll('audio.verset__audio-player, .verset__audio audio')); }
 
+  /* ── horodatage exact : position (0..1) dans le texte arabe affiché, d'après l'instant de chaque mot ── */
+  var CONF_MIN = 0.35;
+  function tValide(a) {
+    var t = a._t; if (!t) return false;
+    return !a.duration || Math.abs(a.duration - t.d) <= Math.max(0.25, t.d * 0.015);
+  }
+  function qExact(c) {
+    var a = c.audio, t = a._t, L = c.sm.groupes[0];
+    if (!t || !c.sm.ar || c.liste.length !== 1 || !a.duration || !tValide(a) || !L || L.length !== t.m) return null;
+    var w = t.w, n = w.length / 2, ct = a.currentTime, j = -1, k;
+    for (k = 0; k < n; k++) { if (w[2 * k] <= ct) j = k; else break; }
+    var jj = j - t.off;
+    if (j < 0 || jj < 0) return 0;
+    if (jj >= t.m) return 1;
+    var s0 = w[2 * j], s1 = j + 1 < n ? w[2 * j + 2] : w[2 * j + 1] + 0.3;
+    var fr = Math.min(0.98, Math.max(0, (ct - s0) / Math.max(0.05, s1 - s0)));
+    return L[jj].a + fr * (L[jj].z - L[jj].a);
+  }
   function progression() {
     if (!cur) return;
     var a = cur.audio, N = cur.liste.length, k = Math.max(0, cur.liste.indexOf(a));
-    var f = a.duration ? Math.min(1, a.currentTime / a.duration) : 0;
-    if (a._ext && a.duration) f = Math.min(1, Math.max(0, (f - a._ext.a) / (a._ext.z - a._ext.a)));
-    var g = (k + f) / N, q = Math.min(1, Math.max(0, (g - 0.02 / N) / (1 - 0.04 / N)));
-    var sm = cur.sm;
+    var sm = cur.sm, q = qExact(cur);
+    if (q === null) {                                          /* pas d'horodatage exact : estimation proportionnelle */
+      var f = a.duration ? Math.min(1, a.currentTime / a.duration) : 0;
+      if (a._ext && a.duration) f = Math.min(1, Math.max(0, (f - a._ext.a) / (a._ext.z - a._ext.a)));
+      var g = (k + f) / N; q = Math.min(1, Math.max(0, (g - 0.02 / N) / (1 - 0.04 / N)));
+    }
     sm.groupes.forEach(function (liste, i) {
       var j = 0; while (j < liste.length - 1 && q >= liste[j].z) j++;
       if (sm.actifs[i] !== j) {
@@ -166,6 +187,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      Estimation : position des mots dans l'ayah complète, pondérée par la longueur et les signes de pause. */
   var BASE = /(^|\.)islamducoran\.fr$/.test(location.hostname) && location.hostname !== 'islamducoran.fr' ? 'https://islamducoran.fr' : '';
   var coursS = {};
+  var coursT = {};
+  function chargerT(n) { return coursT[n] || (coursT[n] = fetch(BASE + '/assets/lab/t/s' + n + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); }
   function chargerS(n) { return coursS[n] || (coursS[n] = fetch(BASE + '/assets/lab/v/s' + n + '.json').then(function (r) { return r.json(); })); }
   var DIAC = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g;
   function norm(c) { return c.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
@@ -185,35 +208,67 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     cw = cw.slice(0, L.length + 1); cw[L.length] = w;
     return { L: L, cw: cw };
   }
+  /* début (indice de lettre) de chaque mot du texte, mots = segments portant une lettre, comme sur le site */
+  function debutsMots(s) {
+    var res = [], c = 0;
+    s.split(/\s+/).forEach(function (tok) {
+      if (!LETTRE.test(tok)) return;
+      res.push(c); c += profil(tok).L.length;
+    });
+    return res;
+  }
   function analyser(a) {
     if (a._extPret) return a._extPret;
     var m = (a.currentSrc || a.src || (a.querySelector('source') || {}).src || '').match(/(\d{3})(\d{3})\.mp3/);
     var bloc = a.closest(BLOC), cibl = bloc && cibles(bloc)[0];
-    if (!m || !cibl) return (a._extPret = Promise.resolve(null));
+    if (!m || !cibl) return (a._extPret = Promise.resolve({ est: null, t: null }));
     var s = +m[1], v = +m[2];
     var txt = cibl.textContent;
-    return (a._extPret = chargerS(s).then(function (lst) {
+    return (a._extPret = Promise.all([chargerS(s), chargerT(s)]).then(function (res) {
+      var lst = res[0], T = res[1] && res[1].v && res[1].v[String(v)];
       var e = lst.filter(function (x) { return x.a <= v && v <= x.z; })[0];
-      if (!e || e.a !== e.z) return null;                      /* versets groupés : on ne touche pas */
+      if (!e || e.a !== e.z) return { est: null, t: null };    /* versets groupés : on ne touche pas */
       var F = profil(e.ar), X = profil(txt), n = F.L.length;
-      if (!X.L.length || X.L.length >= n * 0.97) return null;  /* ayah complète : rien à faire */
+      var dm = debutsMots(e.ar), nm = dm.length, mm = debutsMots(txt).length;
+      var tok = T && T.c >= CONF_MIN && T.w && T.w.length === 2 * nm ? T : null;     /* horodatage exploitable ? */
+      if (!X.L.length) return { est: null, t: null };
+      if (X.L.length >= n * 0.97) {                            /* ayah complète */
+        return { est: null, t: tok && mm === nm ? { d: tok.d, w: tok.w, off: 0, m: nm } : null };
+      }
       var d = F.L.indexOf(X.L), fin;
       if (d < 0) {                                             /* repli : début et fin de l'extrait retrouvés séparément */
         var h = X.L.slice(0, 10), q = X.L.slice(-10), d0 = F.L.indexOf(h), d1 = F.L.lastIndexOf(q);
-        if (d0 < 0 || d1 < 0 || d1 + q.length <= d0) return null;
+        if (d0 < 0 || d1 < 0 || d1 + q.length <= d0) return { est: null, t: null };
         d = d0; fin = d1 + q.length;
       } else fin = d + X.L.length;
-      if (fin - d >= n * 0.97) return null;                    /* en réalité presque tout l'ayah */
+      if (fin - d >= n * 0.97) return { est: null, t: null }; /* en réalité presque tout l'ayah */
       var PRE = 2, POST = 2, tot = F.cw[n] + PRE + POST;
-      return { a: (PRE + F.cw[d]) / tot, z: Math.min(1, (PRE + F.cw[fin]) / tot + 0.01), note: true };
-    }).catch(function () { return null; }));
+      var est = { a: (PRE + F.cw[d]) / tot, z: Math.min(1, (PRE + F.cw[fin]) / tot + 0.01) };
+      var off = 0; while (off + 1 < nm && dm[off + 1] <= d) off++;
+      var tt = null;
+      if (tok && off + mm <= nm) tt = { d: tok.d, w: tok.w, off: off, m: mm };
+      return { est: est, t: tt };
+    }).catch(function () { return { est: null, t: null }; }));
   }
-  function poserExtrait(a, ext) {
-    a._ext = ext; a.loop = false;
-    var host = a.closest('.verset__audio-inner, .defil__audio');
-    if (host && !host.querySelector('.sm-note')) { var sp = document.createElement('span'); sp.className = 'sm-note'; sp.textContent = 'extrait de l\u2019ayah · calage estimé'; host.appendChild(sp); }
+  function extExact(t) {                                        /* extrait délimité par l'instant du premier et du dernier mot affichés */
+    var d = t.d, deb = t.w[2 * t.off] - 0.15, fin = t.w[2 * (t.off + t.m) - 1] + 0.30;
+    return { a: Math.max(0, deb / d), z: Math.min(1, fin / d), exact: true };
+  }
+  function noteExtrait(a, exact) {
+    var host = a.closest('.verset__audio-inner, .defil__audio'); if (!host) return;
+    var sp = host.querySelector('.sm-note');
+    if (!sp) { sp = document.createElement('span'); sp.className = 'sm-note'; host.appendChild(sp); }
+    sp.textContent = 'extrait de l\u2019ayah · calage ' + (exact ? 'exact' : 'estimé');
+  }
+  /* choisit l'extrait exact si l'horodatage concorde avec le fichier réellement joué, l'estimation sinon */
+  function choisirExtrait(a) {
+    if (!a._extE) return;
+    var exact = !!(a._extT && tValide(a));
+    a._ext = exact ? a._extT : a._extE; a.loop = false;
+    noteExtrait(a, exact);
   }
   function caler(a) {
+    choisirExtrait(a);
     if (!a._ext) return;
     var d = a.duration; if (!d) return;
     if (a.currentTime < a._ext.a * d - 0.05 || a.currentTime >= a._ext.z * d) a.currentTime = a._ext.a * d;
@@ -223,8 +278,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (a._extPret && !a._extEnCours) { if (a._ext) { if (a.duration) caler(a); else a.addEventListener('loadedmetadata', function f() { a.removeEventListener('loadedmetadata', f); caler(a); }); } return; }
     if (a._extPret) return;
     var muet = a.muted; a.muted = true;                         /* analyse en cours : on coupe le son le temps de caler */
-    analyser(a).then(function (ext) {
-      if (ext) { poserExtrait(a, ext); if (a.duration) caler(a); else a.addEventListener('loadedmetadata', function f() { a.removeEventListener('loadedmetadata', f); caler(a); }); }
+    analyser(a).then(function (r) {
+      a._t = r.t;
+      if (r.est) {
+        a._extE = r.est; a._extT = r.t ? extExact(r.t) : null; a._ext = r.est; a.loop = false;
+        if (a.duration) caler(a); else a.addEventListener('loadedmetadata', function f() { a.removeEventListener('loadedmetadata', f); caler(a); });
+      }
       a.muted = muet;
     });
   }, true);
