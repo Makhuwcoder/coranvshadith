@@ -103,6 +103,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (!cur) return;
     var a = cur.audio, N = cur.liste.length, k = Math.max(0, cur.liste.indexOf(a));
     var f = a.duration ? Math.min(1, a.currentTime / a.duration) : 0;
+    if (a._ext && a.duration) f = Math.min(1, Math.max(0, (f - a._ext.a) / (a._ext.z - a._ext.a)));
     var g = (k + f) / N, q = Math.min(1, Math.max(0, (g - 0.02 / N) / (1 - 0.04 / N)));
     var sm = cur.sm;
     sm.groupes.forEach(function (liste, i) {
@@ -135,7 +136,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function repSauvee() { try { var v = localStorage.getItem('sm.rep'); return REP.indexOf(v) >= 0 ? +v : 1; } catch (e) { return 1; } }
   function repAppliquer(n, source) {            /* le choix vaut pour tous les lecteurs de la page, et pour les pages suivantes */
     try { localStorage.setItem('sm.rep', String(n)); } catch (e) {}
-    document.querySelectorAll('audio').forEach(function (a) { if (a._rep) { a._rep.n = n; a._rep.fait = 0; a.loop = (n === 0); } });
+    document.querySelectorAll('audio').forEach(function (a) { if (a._rep) { a._rep.n = n; a._rep.fait = 0; a.loop = (n === 0 && !a._ext); } });
     document.querySelectorAll('.sm-rep').forEach(function (s) { if (s !== source) s.value = String(n); });
   }
   function poserRep(a) {
@@ -145,7 +146,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var s = document.createElement('select'); s.className = 'sm-rep'; s.title = 'Répéter ce verset'; s.setAttribute('aria-label', 'Répétition de la récitation');
     REP.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v === '1' ? '↻ 1×' : v === '0' ? '↻ ∞ boucle' : '↻ ' + v + '×'; s.appendChild(o); });
     s.value = String(n0);
-    s.addEventListener('change', function () { repAppliquer(+s.value, s); a._rep.n = +s.value; a.loop = (a._rep.n === 0); });
+    s.addEventListener('change', function () { repAppliquer(+s.value, s); a._rep.n = +s.value; a.loop = (a._rep.n === 0 && !a._ext); });
     a.insertAdjacentElement('afterend', s);
   }
   function scanRep(racine) { (racine.querySelectorAll ? racine.querySelectorAll('audio') : []).forEach(poserRep); if (racine.tagName === 'AUDIO') poserRep(racine); }
@@ -157,7 +158,80 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   document.addEventListener('play', function (e) { var a = e.target; if (a && a._rep) { if (a._rejoue) a._rejoue = false; else a._rep.fait = 0; } }, true);
   document.addEventListener('ended', function (e) {
-    var a = e.target; if (!a || !a._rep || a.loop) return;
-    if (a._rep.fait < a._rep.n - 1) { a._rep.fait++; a._rejoue = true; a.currentTime = 0; a.play().catch(function () {}); }
+    var a = e.target; if (!a || !a._rep || (a.loop && !a._ext)) return;
+    if (a._rep.n === 0 || a._rep.fait < a._rep.n - 1) { a._rep.fait++; a._rejoue = true; a.currentTime = 0; a.play().catch(function () {}); }
   }, true);
+
+  /* ── EXTRAITS : quand le texte affiché n'est qu'une partie de l'ayah, l'audio est calé sur l'extrait ──
+     Estimation : position des mots dans l'ayah complète, pondérée par la longueur et les signes de pause. */
+  var BASE = /(^|\.)islamducoran\.fr$/.test(location.hostname) && location.hostname !== 'islamducoran.fr' ? 'https://islamducoran.fr' : '';
+  var coursS = {};
+  function chargerS(n) { return coursS[n] || (coursS[n] = fetch(BASE + '/assets/lab/v/s' + n + '.json').then(function (r) { return r.json(); })); }
+  var DIAC = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g;
+  function norm(c) { return c.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647'); }
+  var PAUSE = /[\u06D6-\u06DC]/;
+  /* texte → lettres de base + cumul de poids (pauses comprises) */
+  function profil(s) {
+    var L = '', cw = [0], w = 0, i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s[i];
+      if (PAUSE.test(c)) { w += 3; continue; }
+      if (/\s/.test(c) || DIAC.test(c)) { DIAC.lastIndex = 0; continue; }
+      DIAC.lastIndex = 0;
+      if (!/[\u0621-\u064A\u0671\u06CC]/.test(c)) continue;
+      L += norm(c); cw.push(w + 1); w += 1; 
+    }
+    /* cw[j] = poids cumulé AVANT la lettre j ; la dernière entrée est le poids total */
+    cw = cw.slice(0, L.length + 1); cw[L.length] = w;
+    return { L: L, cw: cw };
+  }
+  function analyser(a) {
+    if (a._extPret) return a._extPret;
+    var m = (a.currentSrc || a.src || (a.querySelector('source') || {}).src || '').match(/(\d{3})(\d{3})\.mp3/);
+    var bloc = a.closest(BLOC), cibl = bloc && cibles(bloc)[0];
+    if (!m || !cibl) return (a._extPret = Promise.resolve(null));
+    var s = +m[1], v = +m[2];
+    var txt = cibl.textContent;
+    return (a._extPret = chargerS(s).then(function (lst) {
+      var e = lst.filter(function (x) { return x.a <= v && v <= x.z; })[0];
+      if (!e || e.a !== e.z) return null;                      /* versets groupés : on ne touche pas */
+      var F = profil(e.ar), X = profil(txt), n = F.L.length;
+      if (!X.L.length || X.L.length >= n * 0.97) return null;  /* ayah complète : rien à faire */
+      var d = F.L.indexOf(X.L), fin;
+      if (d < 0) {                                             /* repli : début et fin de l'extrait retrouvés séparément */
+        var h = X.L.slice(0, 10), q = X.L.slice(-10), d0 = F.L.indexOf(h), d1 = F.L.lastIndexOf(q);
+        if (d0 < 0 || d1 < 0 || d1 + q.length <= d0) return null;
+        d = d0; fin = d1 + q.length;
+      } else fin = d + X.L.length;
+      if (fin - d >= n * 0.97) return null;                    /* en réalité presque tout l'ayah */
+      var PRE = 2, POST = 2, tot = F.cw[n] + PRE + POST;
+      return { a: (PRE + F.cw[d]) / tot, z: Math.min(1, (PRE + F.cw[fin]) / tot + 0.01), note: true };
+    }).catch(function () { return null; }));
+  }
+  function poserExtrait(a, ext) {
+    a._ext = ext; a.loop = false;
+    var host = a.closest('.verset__audio-inner, .defil__audio');
+    if (host && !host.querySelector('.sm-note')) { var sp = document.createElement('span'); sp.className = 'sm-note'; sp.textContent = 'extrait de l\u2019ayah · calage estimé'; host.appendChild(sp); }
+  }
+  function caler(a) {
+    if (!a._ext) return;
+    var d = a.duration; if (!d) return;
+    if (a.currentTime < a._ext.a * d - 0.05 || a.currentTime >= a._ext.z * d) a.currentTime = a._ext.a * d;
+  }
+  document.addEventListener('play', function (e) {
+    var a = e.target; if (!a || a.tagName !== 'AUDIO' || !a.closest(BLOC)) return;
+    if (a._extPret && !a._extEnCours) { if (a._ext) { if (a.duration) caler(a); else a.addEventListener('loadedmetadata', function f() { a.removeEventListener('loadedmetadata', f); caler(a); }); } return; }
+    if (a._extPret) return;
+    var muet = a.muted; a.muted = true;                         /* analyse en cours : on coupe le son le temps de caler */
+    analyser(a).then(function (ext) {
+      if (ext) { poserExtrait(a, ext); if (a.duration) caler(a); else a.addEventListener('loadedmetadata', function f() { a.removeEventListener('loadedmetadata', f); caler(a); }); }
+      a.muted = muet;
+    });
+  }, true);
+  /* fin d'extrait : arrêt, puis « ended » pour déclencher répétitions et effacement du surlignage */
+  function finExtrait(a) {
+    if (a && a._ext && !a.paused && a.duration && a.currentTime >= a._ext.z * a.duration) { a.pause(); a.dispatchEvent(new Event('ended')); }
+  }
+  (function surveiller() { finExtrait(cur && cur.audio); requestAnimationFrame(surveiller); })();
+  document.addEventListener('timeupdate', function (e) { finExtrait(e.target); }, true);
 })();
